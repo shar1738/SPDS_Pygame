@@ -24,8 +24,7 @@ START_TIME = random.randint(240, 285)
 class GameState:
     def __init__(self):
 
-        self.playing = True
-        self.current_level = "Exterior"  # "Exterior", "Interior", or "MiniGame"
+        self.current_scene = "Exterior"  # "Exterior", "Interior", or "MiniGame"
 
         self.player_health = 150
         self.health_info = ext_ui.EXT_UI_ELEMENTS["health"]
@@ -52,4 +51,4 @@ class GameState:
         self.screen.blit(game_over_img, rect.topleft)
         pg.display.flip()
         pg.time.delay(delay)
-        self.playing = False
+        # Pop up Restart menu

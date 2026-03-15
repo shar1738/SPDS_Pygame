@@ -6,48 +6,38 @@ from sys import exit
 import Code.Scenes.settings as S
 from game_state import GameState, SCENES
 from Code.Asset_Data.sfx import song
-
-class Main:
-    def __init__(self):
         
-        pg.init()
-        pg.mixer.init()
+pg.init()
+pg.mixer.init()
 
-        self.song = song
-        self.song.set_volume(0.05)
+pg.display.set_caption("S.P.D.S")
+screen = pg.display.set_mode((S.SCREEN_WIDTH, S.SCREEN_HEIGHT), pg.RESIZABLE)
 
-        pg.display.set_caption("S.P.D.S")
-        self.screen = pg.display.set_mode((S.SCREEN_WIDTH, S.SCREEN_HEIGHT), pg.RESIZABLE)
+clock = pg.time.Clock()
 
-        self.clock = pg.time.Clock()
+game_state = GameState()
 
-        self.game_state = GameState()
+song.set_volume(0.05)
+song.play(-1)
 
-        self.game_state.current_level = "MainMenu"
+while True:
+    for event in pg.event.get():
+        if event.type == pg.QUIT():
+            pg.quit()
+            exit()
 
-    def run(self):
-        while self.game_state.playing:
-            self.song.play(-1)
-            current_level = self.game_state.current_level
-            pg.event.get()
+    current_scene = game_state.current_scene
 
-            if current_level == 'Exterior':
-                scene = SCENES["Exterior"](self.game_state, self.screen)
-            elif current_level == 'Interior':
-                scene = SCENES["Interior"](self.game_state, self.screen)
-            elif current_level == 'MiniGame':
-                scene = SCENES["MiniGame"](self.game_state, self.screen)
-            else:
-                print("Unknown scene. Exiting the game loop.")
-                break
+    if current_scene == 'Exterior':
+        scene = SCENES["Exterior"](game_state, screen)
+    elif current_scene == 'Interior':
+        scene = SCENES["Interior"](game_state, screen)
+    elif current_scene == 'MiniGame':
+        scene = SCENES["MiniGame"](game_state, screen)
+    else:
+        print("Unknown scene. Exiting the game loop.")
+        break
 
-            # Run the current scene; its run() method should ideally return a new level or update game_state.
-            next_scene = scene.run()
-            if next_scene:
-                self.game_state.current_level = next_scene
-
-if __name__ == "__main__":
-    Main().run()
-
-else:
-    exit()
+    scene.run() 
+    pg.display.update()
+    pg.clock.tick(S.FPS)
