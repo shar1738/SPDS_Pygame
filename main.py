@@ -6,38 +6,40 @@ from sys import exit
 import Code.Scenes.settings as S
 from game_state import GameState, SCENES
 from Code.Asset_Data.sfx import song
-        
-pg.init()
-pg.mixer.init()
 
-pg.display.set_caption("S.P.D.S")
-screen = pg.display.set_mode((S.SCREEN_WIDTH, S.SCREEN_HEIGHT), pg.RESIZABLE)
+def main():
 
-clock = pg.time.Clock()
+    pg.init()
+    pg.mixer.init()
 
-game_state = GameState()
+    pg.display.set_caption("S.P.D.S")
+    screen = pg.display.set_mode((S.SCREEN_WIDTH, S.SCREEN_HEIGHT), pg.RESIZABLE)
 
-song.set_volume(0.05)
-song.play(-1)
+    clock = pg.time.Clock()
 
-while True:
-    for event in pg.event.get():
-        if event.type == pg.QUIT():
-            pg.quit()
-            exit()
+    game_state = GameState()
 
-    current_scene = game_state.current_scene
+    song.set_volume(0.05)
+    song.play(-1)
 
-    if current_scene == 'Exterior':
-        scene = SCENES["Exterior"](game_state, screen)
-    elif current_scene == 'Interior':
-        scene = SCENES["Interior"](game_state, screen)
-    elif current_scene == 'MiniGame':
-        scene = SCENES["MiniGame"](game_state, screen)
-    else:
-        print("Unknown scene. Exiting the game loop.")
-        break
+    while True:
+        for event in pg.event.get():
+            if event.type == pg.QUIT():
+                pg.quit()
+                exit()
 
-    scene.run() 
-    pg.display.update()
-    pg.clock.tick(S.FPS)
+        current_scene = game_state.current_scene
+
+        if current_scene == 'Exterior':
+            scene = SCENES["Exterior"](game_state, screen)
+        elif current_scene == 'Interior':
+            scene = SCENES["Interior"](game_state, screen)
+        elif current_scene == 'MiniGame':
+            scene = SCENES["MiniGame"](game_state, screen)
+        else:
+            print("Unknown scene. Exiting the game loop.")
+            break
+
+        scene.run() 
+        pg.display.update()
+        pg.clock.tick(S.FPS)
