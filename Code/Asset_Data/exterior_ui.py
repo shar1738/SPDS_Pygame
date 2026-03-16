@@ -1,4 +1,4 @@
-import Scenes.settings as S
+import Code.Scenes.settings as S
 
 EXT_UI_ELEMENTS = {
     "customers": {
